@@ -24,6 +24,7 @@ logs
 !.env.example
 
 # Prisma
-/app/generated/prisma
 prisma/migrations
 prisma/dev.db
+
+consolidated_output.txt

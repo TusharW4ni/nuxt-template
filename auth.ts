@@ -1,5 +1,5 @@
 import { prismaAdapter } from "better-auth/adapters/prisma";
-import { PrismaClient } from "./app/generated/prisma";
+import { PrismaClient } from "@prisma/client";
 import { emailOTP } from "better-auth/plugins";
 import { betterAuth } from "better-auth";
 
