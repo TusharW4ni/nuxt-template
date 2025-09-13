@@ -14,6 +14,11 @@ export default defineNuxtConfig({
     emailUser: "",
     emailPass: "",
     emailFrom: "",
+    emailFromName: "",
+
+    awsAccessKeyId: "",
+    awsSecretAccessKey: "",
+    awsRegion: "",
 
     public: {
       betterAuthUrl: "",

@@ -3,17 +3,21 @@ import { PrismaClient } from "@prisma/client";
 import { emailOTP } from "better-auth/plugins";
 import { betterAuth } from "better-auth";
 import nodemailer from "nodemailer";
+import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 
 const client = new PrismaClient();
+const config = useRuntimeConfig();
+
+const sesClient = new SESv2Client({
+  region: config.awsRegion,
+  credentials: {
+    accessKeyId: config.awsAccessKeyId,
+    secretAccessKey: config.awsSecretAccessKey,
+  },
+});
 
 const transporter = nodemailer.createTransport({
-  host: process.env.NUXT_EMAIL_HOST,
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.NUXT_EMAIL_USER,
-    pass: process.env.NUXT_EMAIL_PASS,
-  },
+  SES: { sesClient, SendEmailCommand },
 });
 
 export const auth = betterAuth({
@@ -26,7 +30,7 @@ export const auth = betterAuth({
       async sendVerificationOTP({ email, otp, type }, request) {
         try {
           await transporter.sendMail({
-            from: `"${process.env.NUXT_EMAIL_FROM_NAME}" <${process.env.NUXT_EMAIL_FROM}>`,
+            from: config.emailFrom,
             to: email,
             subject: `Your OTP for ${type}`,
             text: `Your OTP is: ${otp}`,
